@@ -1,12 +1,35 @@
 ---
 title: Modules
-description: Learn about the modular architecture of Party Animals and how it could enhance your server's community events.
+description: Learn about the modular architecture of PartyAnimals and how to toggle its features.
 ---
+
+PartyAnimals is split into two independent modules that can be enabled or disabled in `config.yml` under the `modules` section.
+
+```yml
+modules:
+  pinata:
+    enabled: true
+  vote:
+    enabled: false
+```
 
 ## Pinata Module
 
-This plugin features a pinata module that allows server administrators to create interactive pinata events for their community.
+Enabled by default. The pinata module handles spawning and running interactive pinata events on your server.
+
+- Define multiple pinata templates inside the `pinatas/` folder, starting with `pinatas/default.yml`.
+- Save and manage named spawn locations using `/partyanimals pinata spawnpoint`.
+- Use vanilla mobs with random variants and scaling, or attach custom 3D models via ModelEngine and BetterModel.
+- Configure per-player health scaling, custom boss bars, hit cooldowns, item whitelists, movement modes (`ACTIVE`, `PASSIVE`, `STATIONARY`), void protection, and reflexes.
+- Run spawn countdowns, despawn timeouts, and custom sound, particle, and command actions for spawn, hit, last-hit, and death events.
 
 ## Vote Module
 
-The vote module enables players to earn rewards by voting for the server, and also contribute to the community goal.
+Disabled by default. Requires [NuVotifier](https://github.com/NuVotifier/NuVotifier). The vote module tracks player votes in your configured database (SQLite, MySQL, or MariaDB) and connects voting directly to rewards and server-wide events.
+
+- Run custom sounds, particles, and commands whenever a player votes.
+- Process votes while players are offline and optionally queue their rewards until they join.
+- Cap the number of rewarded votes per player each day, with an option to still count excess votes toward stats and community goals.
+- Send periodic vote reminders with configurable intervals, effects, and actions.
+- Track server-wide community goal progress and trigger actions, such as starting a pinata event, when the goal is reached.
+- Import existing vote data from PinataParty using `/partyanimals vote migrate PinataParty`.

@@ -10,15 +10,24 @@ appearance:
   # Pinata variant settings.
   variants:
     default:
+      # Entity type to use for the pinata.
+      # See: https://jd.papermc.io/paper/latest/org/bukkit/entity/EntityType.html
       types:
-      - LLAMA
-      - MULE
+        - LLAMA
+        - MULE
+      # Model ID for ModelEngine or BetterModel. Leave empty to use vanilla mobs.
       model: ''
+      # Custom name of the pinata entity.
       name: <gradient:#FF5555:#FF55FF>🪅 <bold>Party Pinata</bold></gradient>
+      # Size randomization settings.
       scale:
+        # Minimum size multiplier.
         min: 0.75
+        # Maximum size multiplier.
         max: 1.25
+      # Raw NBT data for the pinata entity.
       nbt: ''
+      # Weight for random selection (Higher number = higher chance).
       weight: 10.0
   # Custom name displayed above the pinata.
   name-tag:
@@ -28,9 +37,9 @@ appearance:
     type: TEXT
     # Lines of text. Supports MiniMessage and placeholders.
     text:
-    - <pinata_name>
-    - <pinata_health> <gray>/</gray> <pinata_max_health> <red>❤</red>
-    - <timer>
+      - <pinata_name>
+      - <pinata_health> <gray>/</gray> <pinata_max_health> <red>❤</red>
+      - <timer>
     # Text alignment
     # Options: LEFT, RIGHT, CENTER.
     text-alignment: CENTER
@@ -49,6 +58,8 @@ appearance:
     # How the text rotates relative to the player.
     # Options: FIXED, VERTICAL, HORIZONTAL, CENTER.
     billboard: VERTICAL
+    # ModelEngine NAMETAG bone id to use when a model is attached.
+    model-engine-bone-id: name
     # Visible through walls.
     see-through: true
     # How often to update placeholders in ticks. Set to -1 to disable updates.
@@ -90,8 +101,7 @@ health:
     # See: https://jd.advntr.dev/api/latest/net/kyori/adventure/bossbar/BossBar.Overlay.html
     overlay: NOTCHED_10
     # Text displayed on the boss bar.
-    text: <pinata_name> <pinata_health> <gray>/</gray> <pinata_max_health> <red>❤</red>
-      <gray>[<timer>]</gray>
+    text: <pinata_name> <pinata_health> <gray>/</gray> <pinata_max_health> <red>❤</red> <gray>[<timer>]</gray>
 interaction:
   # Permission required to hit the pinata.
   permission: ''
@@ -101,8 +111,8 @@ interaction:
     # List of allowed material names.
     # See: https://jd.papermc.io/paper/latest/org/bukkit/Material.html
     material-names:
-    - BLAZE_ROD
-    - STICK
+      - BLAZE_ROD
+      - STICK
   # Hit cooldown.
   hit-cooldown:
     enabled: true
@@ -146,6 +156,13 @@ behavior:
     freeze:
       # Radius in blocks to detect and look at nearby players.
       radius: 15.0
+  # Void protection settings.
+  void-protection:
+    enabled: true
+    # Action to take when the pinata falls into the void.
+    # 1. TELEPORT (Teleports the pinata to the spawn point)
+    # 2. KILL (Kills the pinata while triggering the death event)
+    action: TELEPORT
   # Defensive reactions to being attacked or stuck.
   reflexes:
     shockwave:
@@ -174,7 +191,7 @@ behavior:
       duration: 60
       # Toggle whether to morph into a different age or scale randomly.
       # Options: AGE, SCALE
-      type: AGE
+      type: SCALE
       # Scale settings.
       # Set 'type' to SCALE to use these. If both scale values are the same, a fixed size is used.
       scale:
@@ -300,7 +317,7 @@ timer:
         pulse:
           type: block.note_block.bit
           volume: 1.0
-          pitch: 0.800000011920929
+          pitch: 0.8
       particles:
         note-trail:
           type: NOTE
@@ -316,7 +333,7 @@ timer:
         launch:
           type: entity.firework_rocket.launch
           volume: 1.0
-          pitch: 0.800000011920929
+          pitch: 0.8
       particles:
         boom:
           type: SONIC_BOOM
@@ -360,7 +377,7 @@ events:
         pick-one-random: false
         permission: ''
         commands:
-        - say A pinata has arrived!
+          - say A pinata has arrived!
   # Triggered when pinata is damaged.
   hit:
     enabled: true
@@ -382,14 +399,14 @@ events:
           speed: 0.0
     # Actions to execute when triggered.
     actions:
-      vip_reward:
+      vip-reward:
         chance: 50.0
         global: false
         stop-processing: false
         pick-one-random: false
         permission: partyanimals.vip
         commands:
-        - give <player> diamond 1
+          - give <player> diamond 1
   # Triggered on the final killing blow.
   last-hit:
     enabled: false
@@ -432,15 +449,15 @@ events:
           speed: 0.0
     # Actions to execute when triggered.
     actions:
-      everyone_emerald:
+      everyone-emerald:
         chance: 100.0
         global: false
         stop-processing: false
         pick-one-random: false
         permission: ''
         commands:
-        - give @a emerald 5
+          - give @a emerald 5
 `;
-export const defaultPinataTemplateFileName = 'messages.yml';
+export const defaultPinataTemplateFileName = 'pinatas/default.yml';
 
-<Code code={defaultPinataTemplateFile} lang="yml" title={defaultPinataTemplateFileName  } />
+<Code code={defaultPinataTemplateFile} lang="yml" title={defaultPinataTemplateFileName} />

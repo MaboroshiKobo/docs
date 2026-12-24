@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: The modular player engagement and voting solution for Paper servers
+description: Custom pinata events, unique abilities, and community vote goals
 ---
 
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
@@ -8,33 +8,28 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 <div align="center">
   <img src="https://raw.githubusercontent.com/MaboroshiKobo/branding/refs/heads/main/projects/partyanimals/partyanimals.avif" width="180" alt="PartyAnimals Logo" />
   <h1>PartyAnimals</h1>
-  <p>A modular player engagement plugin for Paper servers designed to reward your community through voting and interactive pinatas.</p>
+  <p>PartyAnimals is a feature-packed event and rewards plugin that lets you create highly interactive pinata events on your server. Spawn pinatas that run away, defend themselves with custom abilities, and drop customizable rewards when hit, all fully integrated with your voting system to keep players active and engaged.</p>
 </div>
 
 ### Features
 
-PartyAnimals strives to increase player retention with a focus on these core functions:
-
-* It spawns interactive **pinata** entities that players can hit to receive configurable rewards. Supports standard vanilla mobs or custom models via **ModelEngine** or **BetterModel**!
-* You can configure their behaviors, allowing pinatas to roam, flee from players, or defend themselves with **reflexes** like *Shockwave* (knockback), *Blink* (teleportation), *Morph* (shapeshifting), and more.
-* It features a complete voting module that integrates with **NuVotifier** to track votes, handle offline queuing, and manage community goals.
-* It includes extensive customization for rewards, messages, and interaction rules, with optional **PlaceholderAPI** support.
+- Spawn pinatas using standard vanilla mobs or custom 3D models via ModelEngine and BetterModel.
+- Give pinatas dynamic behaviors like sprinting away, teleporting, morphing size, or blasting players back with shockwaves.
+- Set up daily voting milestones, reminder alerts, and global community goals using NuVotifier.
+- Fine-tune custom hit cooldowns, health scaling based on player count, and custom boss bars.
+- Easily customize reward tables, custom particle effects, and sound effects with MiniMessage and PlaceholderAPI support.
 
 ### Prerequisites
 
-To use this plugin, your server must be running **Paper** on `1.21` or higher, and Java 21 or higher.
+PartyAnimals is compatible with the following plugins:
 
-#### Dependencies
-
-These dependencies are optional but highly recommended to unlock full functionality:
-
-* [NuVotifier](https://github.com/NuVotifier/NuVotifier) (Required for voting features)
-* [PlaceholderAPI](https://placeholderapi.com/)
-* [ModelEngine](https://github.com/Ticxo/ModelEngine) / [BetterModel](https://github.com/Toxicity188/BetterModel) (For custom entity models)
+- [NuVotifier](https://github.com/NuVotifier/NuVotifier) (Required for voting features)
+- [ModelEngine](https://github.com/Ticxo/ModelEngine) / [BetterModel](https://github.com/Toxicity188/BetterModel) (Optional for custom models)
+- [PlaceholderAPI](https://placeholderapi.com/) (Optional)
 
 ### Documentation & Support
 
-For a complete guide on features, commands, and configuration, please visit our [wiki](https://docs.maboroshi.org/). If you have questions or need to report a bug, join our [Discord server](https://discord.maboroshi.org).
+For configurations, commands, and rewards, check out our [wiki](https://docs.maboroshi.org/projects/partyanimals). For bugs, questions, or updates, visit our [Discord server](https://discord.maboroshi.org) or open a [GitHub Issue](https://github.com/MaboroshiKobo/PartyAnimals/issues).
 
 ### Statistics
 
@@ -42,12 +37,20 @@ This plugin utilizes [bStats](https://bstats.org/plugin/bukkit/PartyAnimals/2838
 
 ![bStats Metrics](https://bstats.org/signatures/bukkit/PartyAnimals.svg)
 
+### Building
+
+To build the project from source, ensure you have a Java 25 environment configured.
+
+```bash
+./gradlew build
+```
+
 ### Download
 
 <CardGrid stagger>
     <LinkCard
     title="GitHub Releases"
-    href="https://github.com/MaboroshiKobo/PartyAnimals"
+    href="https://github.com/MaboroshiKobo/PartyAnimals/releases"
     description="Download the latest PartyAnimals plugin from GitHub Releases."
     target="_blank"
     />

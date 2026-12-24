@@ -6,52 +6,108 @@ description: Default messages configuration file.
 import { Code } from '@astrojs/starlight/components';
 
 export const messagesFile = `
-# The global prefix used in messages. Use <prefix> in other messages to include it.
+# The global prefix used across messages. Use <prefix> in other messages to include it.
 prefix: <gradient:#51CF66:#2f9e44>🪅 <bold>Party Animals</bold></gradient> <dark_gray>➟</dark_gray>
 # General plugin notifications.
 general:
-  reload-success: <prefix> <green>Configuration reloaded successfully.</green>
-  reload-fail: <prefix> <red>Reload failed! Check console for errors.</red>
-  update-available: '<prefix> <gray>New version available: <green><latest_version></green>
-    (Current: <red><current_version></red>)</gray>'
-# Generic command responses and errors.
+  # Broadcasted when an update is available for PartyAnimals.
+  update-available: '<prefix> <gray>New version available: <green><latest_version></green> (Current: <red><current_version></red>)</gray>'
+# Core plugin commands and administrative execution feedback.
 commands:
+  # Feedback sent when a player attempts an action without proper permissions.
   no-permission: <prefix> <red>You do not have permission for this.</red>
+  # Message sent when a non-player executes a player-only command.
   player-only: <prefix> <red>This command is for players only.</red>
+  # Syntax error feedback indicating how to properly use the command.
   usage-help: '<prefix> <red>Usage: <gray><usage-help></gray></red>'
+  # Feedback sent when the targeted player could not be located in the database or server.
   player-not-found: <prefix> <red>Player <dark_red><player></dark_red> not found.</red>
-  vote-triggered: <prefix> <gray>Triggered vote event for <white><player></white>
-    via <white><service></white></gray>
-# Messages for the help command.
+  # Information display for the about/version command.
+  about: <prefix> Running version <green><version></green> developed by <green><authors></green>.
+  # Message displayed to confirm successful configuration reload.
+  reload-success: <prefix> <green>Configuration reloaded successfully.</green>
+  # Feedback sent when a configuration reload encounters parsing errors.
+  reload-fail: <prefix> <red>Reload failed! Check console for errors.</red>
+# Help menu headers, layout formats, and command descriptions.
 help:
+  # The header shown at the top of the command help directory.
   header: <gradient:#51CF66:#2f9e44>🪅 <bold>Party Animals</bold> Commands</gradient>
-  entry: <gray>-</gray> <click:suggest_command:"/<command>"><white>/<command></white>
-    <dark_gray>»</dark_gray> <gray><description></gray></click>
-# Messages specific to the pinata module.
+  # Format for each individual help line entry.
+  entry: <gray>-</gray> <click:suggest_command:"/<command>"><white>/<command></white> <dark_gray>»</dark_gray> <gray><description></gray></click>
+  # Description for the reload command.
+  reload: Reload plugin configuration
+  # Description for starting a pinata countdown.
+  pinata-start: Start pinata countdown
+  # Description for spawning a pinata immediately.
+  pinata-spawn: Spawn pinata immediately
+  # Description for removing all active pinatas.
+  pinata-killall: Remove all active pinatas
+  # Description for adding a new spawn point.
+  spawn-point-add: Save current location as spawn point
+  # Description for removing an existing spawn point.
+  spawn-point-remove: Remove a saved spawn point
+  # Description for checking player votes.
+  vote-check: Check player vote count
+  # Description for modifying vote balances.
+  vote-modify: Modify player vote data
+  # Description for simulating incoming votes.
+  vote-send: Simulate a vote transaction
+  # Description for migrating third-party vote data.
+  vote-migrate: Migrate data from another plugin
+# Messages and announcements for the pinata module.
 pinata:
   # Broadcasts and public announcements.
   events:
+    # Broadcast when the spawn countdown begins.
     starting: <prefix> <gray>Started countdown for a pinata to spawn at <white><location></white>.</gray>
+    # Broadcast when an event pinata is spawned via command or event.
     spawned: <prefix> <gray>A pinata has <yellow>spawned</yellow> at <white><location></white>!</gray>
+    # Broadcast when a pinata spawns naturally.
     spawned-naturally: <prefix> <gray>A pinata has spawned at <white><location></white>!</gray>
+    # Broadcast when a pinata is fully defeated.
     defeated: <prefix> <gray>The pinata has been <green>defeated</green>!</gray>
+    # Broadcast when a pinata times out and disappears.
     timeout: <prefix> <gray>The pinata has <red>escaped</red>!</gray>
-  # Feedback messages sent to individual players.
+  # Feedback messages sent to individual interacting players.
   gameplay:
+    # Notification sent when a valid hit registers on the pinata.
     hit-success: <prefix> <gray>You landed a hit on the pinata!</gray>
+    # Warning sent when trying to hit the pinata with an unauthorized weapon.
     hit-wrong-item: <prefix> <gray>You must use <red><item></red> to hit this pinata!</gray>
+    # Warning sent when attacking during hit cooldown.
     hit-cooldown: <prefix> <red><bold>Too fast!</bold></red> <gray>Please wait a moment.</gray>
+    # Warning sent when a player lacks permission to hit the pinata.
     hit-no-permission: <prefix> <gray>You are <red>not allowed</red> to hit this pinata.</gray>
+    # Broadcast highlighting the player who delivered the final blow.
     last-hit: <prefix> <gray><white><player></white> dealt the final blow!</gray>
-  # Admin command responses.
+  # Administrative command responses for pinata management.
   admin:
+    # Error when referencing a nonexistent pinata template.
     unknown-template: '<prefix> <red>Unknown pinata template: <white><template></white></red>'
-    spawn-point-added: <prefix> <gray><white><location></white> has been <green>added</green>
-      as a spawn point.</gray>
-    spawn-point-removed: <prefix> <gray><white><location></white> has been <red>removed</red>
-      as a spawn point.</gray>
-    spawn-point-unknown: <prefix> <gray>The spawn point <white><location></white>
-      does not exist.</gray>
+    # Confirmation when a new spawn point is saved.
+    spawn-point-added: <prefix> <gray><white><location></white> has been <green>added</green> as a spawn point.</gray>
+    # Confirmation when a spawn point is removed.
+    spawn-point-removed: <prefix> <gray><white><location></white> has been <red>removed</red> as a spawn point.</gray>
+    # Error when referencing an unknown spawn point name.
+    spawn-point-unknown: <prefix> <gray>The spawn point <white><location></white> does not exist.</gray>
+# Messages for the vote tracking, modification, and migration systems.
+vote:
+  # Response when querying a player's total vote balance.
+  check: <prefix> <white><player></white> has <aqua><votes></aqua> votes.
+  # Confirmation header sent after modifying a player's vote count.
+  update-success: <prefix> <green>Updated votes for <white><player></white>.</green>
+  # Detailed tally breakdown sent after modifying a player's vote count.
+  update-detail: '<prefix> <gray>Old: <yellow><old_votes></yellow> -> New: <aqua><new_votes></aqua></gray>'
+  # Notification sent when a vote modification results in no net change.
+  no-change: <prefix> <yellow>No changes made. <player> already has <votes> votes.</yellow>
+  # Error displayed when attempting to simulate votes without Votifier loaded.
+  votifier-disabled: <prefix> <red>Votifier is not enabled on this server.</red>
+  # Notice when triggering a simulated vote.
+  vote-triggered: <prefix> <gray>Triggered vote event for <white><player></white> via <white><service></white></gray>
+  # Notice when starting migration from PinataParty.
+  migrate-start: <prefix> <yellow>Starting PinataParty migration...</yellow>
+  # Notice when the migration task concludes.
+  migrate-finish: <prefix> <yellow>Migration process finished. Check console for results.</yellow>
 `;
 export const messagesFileName = 'messages.yml';
 

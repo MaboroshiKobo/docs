@@ -5,17 +5,19 @@ description: Detailed list of commands and permissions for PartyAnimals.
 
 | Command | Permission | Description |
 |---------|------------|-------------|
-| `/partyanimals` (or `/pa`) | `partyanimals.use` | Main command to access Party Animals features. |
-| `/partyanimals help` | `partyanimals.help` | Displays help information for Party Animals commands. |
-| `/partyanimals reload` | `partyanimals.reload` | Reloads the Party Animals configuration without restarting the server. |
-| `/partyanimals pinata start <pinata> <location>` | `partyanimals.pinata.start` | Start pinata countdown. |
-| `/partyanimals pinata spawn <pinata> <location>` | `partyanimals.pinata.spawn` | Spawn pinata immediately. |
+| `/partyanimals` | None | Displays plugin version and author information. |
+| `/partyanimals about` | None | Displays plugin version and author information. |
+| `/partyanimals version` | None | Displays plugin version and author information. |
+| `/partyanimals help` | None | Displays help information for PartyAnimals commands you have permission to use. |
+| `/partyanimals reload` | `partyanimals.reload` | Reloads the PartyAnimals configuration without restarting the server. |
+| `/partyanimals pinata start [template] [location] [passenger]` | `partyanimals.pinata.start` | Start a pinata countdown. |
+| `/partyanimals pinata spawn [template] [location] [passenger]` | `partyanimals.pinata.spawn` | Spawn a pinata immediately. |
 | `/partyanimals pinata killall` | `partyanimals.pinata.killall` | Remove all active pinatas. |
-| `/partyanimals pinata spawnpoint add <name>` | `partyanimals.pinata.spawnpoint.add` | Save current location. |
-| `/partyanimals pinata spawnpoint remove <name>` | `partyanimals.pinata.spawnpoint.remove` | Remove saved location. |
-| `/partyanimals vote check <player>` | `partyanimals.vote.check` | Check player votes. |
+| `/partyanimals pinata spawnpoint add <name>` | `partyanimals.pinata.spawnpoint.add` | Save your current location as a spawn point. |
+| `/partyanimals pinata spawnpoint remove <name>` | `partyanimals.pinata.spawnpoint.remove` | Remove a saved spawn point. |
+| `/partyanimals vote check <player>` | `partyanimals.vote` | Check a player's vote count. |
 | `/partyanimals vote add <player> <amount>` | `partyanimals.vote.add` | Add votes to a player's balance. |
 | `/partyanimals vote remove <player> <amount>` | `partyanimals.vote.remove` | Remove votes from a player's balance. |
 | `/partyanimals vote set <player> <amount>` | `partyanimals.vote.set` | Set a player's vote balance. |
-| `/partyanimals vote send <player> [service]` | `partyanimals.vote.send` | Simulate a vote. |
-| `/partyanimals vote migrate <plugin>` | `partyanimals.vote.migrate` | Migrate data from another plugin (e.g., `PinataParty`). |
+| `/partyanimals vote send <player> [service]` | `partyanimals.vote.send` | Simulate a vote (defaults to `FakeService`). |
+| `/partyanimals vote migrate PinataParty` | `partyanimals.vote.migrate` | Migrate vote data from PinataParty. |

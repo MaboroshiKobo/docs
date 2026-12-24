@@ -56,7 +56,7 @@ modules:
           pick-one-random: false
           permission: ''
           commands:
-          - msg <player> Don't forget to vote for our server!
+            - msg <player> Don't forget to vote for our server!
     # Community Goal settings.
     community-goal:
       # Enable the community goal system?
@@ -65,15 +65,15 @@ modules:
       votes-required: 50
       # Actions to execute when the goal is reached.
       actions:
-        community_reward:
+        community-reward:
           chance: 100.0
           global: false
           stop-processing: false
           pick-one-random: false
           permission: ''
           commands:
-          - say Community goal reached!
-          - pa pinata start default default
+            - say Community goal reached!
+            - partyanimals pinata start default default
     # Event configurations for votes.
     events:
       # Triggered when a single vote is received.
@@ -93,21 +93,21 @@ modules:
           # Visual/Audio effects.
           effects:
             sounds:
-              limit-reached:
+              excess-vote:
                 type: entity.villager.no
                 volume: 1.0
                 pitch: 1.0
             particles: {}
-          # Actions to execute when the limit is reached (e.g. warn the player).
+          # Actions to execute when excess votes are received.
           actions:
-            limit_reached:
+            excess-vote:
               chance: 100.0
               global: false
               stop-processing: false
               pick-one-random: false
               permission: ''
               commands:
-              - msg <player> You have reached your daily vote reward limit!
+                - msg <player> You have already reached your daily vote limit!
         # Visual/Audio effects.
         effects:
           sounds:
@@ -125,7 +125,7 @@ modules:
             pick-one-random: false
             permission: ''
             commands:
-            - say Thank you <player> for voting!
+              - say Thank you <player> for voting!
 # Database settings.
 database:
   # Type of database: 'sqlite' or 'mysql' or 'mariadb'.
