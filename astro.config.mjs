@@ -49,7 +49,7 @@ export default defineConfig({
                                 ]
                             },
                             { 
-                                label: 'Vessel', 
+                                label: 'Vessel',
                                 items: [
                                     { label: 'Introduction', link: 'projects/vessel' },
                                     { label: 'Features', items: [{ autogenerate: { directory: 'projects/vessel/features' } }] },
@@ -57,7 +57,10 @@ export default defineConfig({
                             },
                             {
                                 label: 'Yapper',
-                                items: [{ autogenerate: { directory: 'projects/yapper' } }]
+                                items: [
+                                    { label: 'Introduction', link: 'projects/yapper' },
+                                    { label: 'Features', items: [{ autogenerate: { directory: 'projects/yapper/features' } }] },
+                                    { label: 'Configuration', items: [{ autogenerate: { directory: 'projects/yapper/configuration' } }] },]
                             },
                             { 
                                 label: 'Gensou', 
