@@ -1,32 +1,32 @@
 ---
 title: Introduction
-description: Junction is a high-performance Floodgate addon for Paper servers designed to automate Bedrock Edition player management.
+description: Platform-specific group routing and command execution
 ---
 
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/MaboroshiKobo/branding/cfb12f9b3f5816bd7eb8656ebd5115bfec7a381f/projects/junction/banners/junction_2048.png" alt="Junction Banner" />
-  <p>The modern Geyser & Floodgate management solution for Paper servers</p>
+  <img src="https://raw.githubusercontent.com/MaboroshiKobo/branding/refs/heads/main/projects/junction/banners/junction_2048.png" alt="Junction Banner" />
+  <p>Junction is a lightweight utility plugin that automates player management for servers running Geyser and Floodgate. It automatically sorts Bedrock players into configured permission groups on join and runs platform-specific console commands during join and quit events.</p>
 </div>
-
-**Junction** is a high-performance **Floodgate addon** for **Paper** servers designed to automate **Bedrock Edition** player management. By detecting whether a player is using **Java or Bedrock**, Junction allows administrators to execute platform-specific commands and automate **LuckPerms** or **Vault** group assignments seamlessly.
 
 ### Features
 
-Junction handles cross-platform management with a focus on these core functions:
-
-* It provides automated group assignment using [LuckPerms](https://luckperms.net/), [Vault](https://www.spigotmc.org/resources/vault.34315/), or [VaultUnlocked](https://modrinth.com/plugin/vaultunlocked) to put Bedrock players into specific permission groups upon join.
-* You can configure edition-specific console commands that run separate logic for Java and Bedrock players during join and quit events.
-* It includes extensive variable support using internal placeholders like `{player}` and `{uuid}`, with optional **PlaceholderAPI** support.
+- Flexible Bedrock detection supporting Floodgate, Geyser-Spigot, or zero-prefixed UUIDs.
+- Automatically assign Bedrock players to specific permission groups upon joining.
+- Execute console commands separately for Java and Bedrock players during join and quit events.
 
 ### Prerequisites
 
-To use this plugin, your server must be running **Paper**, **Purpur**, or **Folia** on `1.21` or higher. It requires **Java 21** and the [Floodgate](https://geysermc.org/wiki/floodgate) plugin to properly detect player editions.
+Junction is compatible with the following plugins:
+
+- [Floodgate](https://geysermc.org/wiki/floodgate) / [Geyser-Spigot](https://geysermc.org/) (Optional; falls back to UUID if they aren't installed on backend servers)
+- [LuckPerms](https://luckperms.net/) / [Vault](https://www.spigotmc.org/resources/vault.34315/) / [VaultUnlocked](https://modrinth.com/plugin/vaultunlocked) (At least one is required)
+- [PlaceholderAPI](https://placeholderapi.com/) (Optional)
 
 ### Documentation & Support
 
-For a complete guide on features, commands, and configuration, please visit our [Wiki](https://docs.maboroshi.org/). If you have questions or need to report a bug, join our [Discord server](https://discord.maboroshi.org) or open an issue on [GitHub](https://github.com/MaboroshiKobo/Junction/issues).
+For configurations, commands, and permissions, check out our [wiki](https://docs.maboroshi.org/projects/junction). For bugs, questions, or updates, visit our [Discord server](https://discord.maboroshi.org) or open a [GitHub Issue](https://github.com/MaboroshiKobo/Junction/issues).
 
 ### Statistics
 
@@ -34,12 +34,20 @@ This plugin utilizes [bStats](https://bstats.org/plugin/bukkit/Junction/28238) t
 
 ![bStats Metrics](https://bstats.org/signatures/bukkit/Junction.svg)
 
+### Building
+
+To build the project from source, ensure you have a Java 25 environment configured.
+
+```bash
+./gradlew build
+```
+
 ### Download
 
 <CardGrid stagger>
     <LinkCard
     title="GitHub Releases"
-    href="https://github.com/MaboroshiKobo/Junction"
+    href="https://github.com/MaboroshiKobo/Junction/releases"
     description="Download the latest Junction plugin from GitHub Releases."
     target="_blank"
     />

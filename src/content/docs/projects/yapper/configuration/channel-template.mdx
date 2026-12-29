@@ -1,0 +1,38 @@
+---
+title: Channel Template
+description: Default channel template configuration file for Yapper.
+---
+
+import { Code } from '@astrojs/starlight/components';
+
+export const defaultChannelFile = `
+# The display name of this chat channel.
+name: Global
+# The text communication distance in blocks. Set this to 0 for infinite/global range.
+radius: 0
+# The format used when a standard message from Discord is received for this channel.
+# Available placeholders: <username>, <displayname>, <discord_username>, <discord_displayname>,
+# <discord_id>, <discord_channel>, <discord_guild>, <discord_role>, <discord_top_role>,
+# <discord_role_color>, <discord_all_roles>, <channel>, <channel_id>, <message>
+discord-format: <#5865F2>Discord <gray>(<channel>)</gray> ➟</#5865F2> <username> <separator> <message>
+# The format used when a message from Discord is replying to another message.
+# If left blank, it will automatically fall back to 'discordFormat'.
+# Available placeholders: <username>, <displayname>, <discord_username>, <discord_displayname>,
+# <discord_id>, <discord_channel>, <discord_guild>, <discord_role>, <discord_top_role>,
+# <discord_role_color>, <discord_all_roles>, <reply_to>, <reply_to_message>,
+# <channel>, <channel_id>, <message>
+discord-reply-format: <#5865F2>Discord <gray>(<channel>)</gray> ➟</#5865F2> <username> <gray>(replying to <white><reply_to></white>)</gray> <separator> <message>
+# A list of chat formats prioritized from top to bottom.
+# The first format where a player meets the permission node condition will be applied.
+# Leave the permission empty to treat that specific format as the fallback layout.
+# Available placeholders: <username>, <displayname>, <world>, <channel>, <channel_id>, <message>
+formats:
+  default:
+    # The specific permission node required to use this formatting layout configuration.
+    permission: ''
+    # The visual chat design layout pattern. Supports MiniMessage tags, macros, and custom tags.
+    format: <username> <separator> <message>
+`;
+export const defaultChannelFileName = 'channels/global.yml';
+
+<Code code={defaultChannelFile} lang="yml" title={defaultChannelFileName} />

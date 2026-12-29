@@ -1,40 +1,42 @@
 ---
 title: Introduction
-description: Custom pinata events, unique abilities, and community vote goals
+description: MiniMessage chat channels, clickable item previews, and Towny & DiscordSRV support
 ---
 
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/MaboroshiKobo/branding/refs/heads/main/projects/partyanimals/banners/partyanimals_2048.png" alt="PartyAnimals Banner" />
-  <p>PartyAnimals is a feature-packed event and rewards plugin that lets you create highly interactive pinata events on your server. Spawn pinatas that run away, defend themselves with custom abilities, and drop customizable rewards when hit, all fully integrated with your voting system to keep players active and engaged.</p>
+  <img src="https://raw.githubusercontent.com/MaboroshiKobo/branding/refs/heads/main/projects/yapper/banners/yapper_2048.png" alt="Yapper Banner" />
+  <p>Yapper is a modern chat management plugin built to replace bulky, outdated chat and item-sharing setups in a single lightweight package. Combine global and proximity channels, reusable MiniMessage tags, customizable private messaging, and clickable inventory previews—all out of the box without needing PacketEvents or ProtocolLib.</p>
 </div>
 
 ### Features
 
-- Spawn pinatas using standard vanilla mobs or custom 3D models via ModelEngine and BetterModel.
-- Give pinatas dynamic behaviors like sprinting away, teleporting, morphing size, or blasting players back with shockwaves.
-- Set up daily voting milestones, reminder alerts, and global community goals using NuVotifier.
-- Fine-tune custom hit cooldowns, health scaling based on player count, and custom boss bars.
-- Easily customize reward tables, custom particle effects, and sound effects with MiniMessage and PlaceholderAPI support.
+- Run global channels or local proximity chat with custom block radii, quick one-off channel messages, and per-player hide/show toggles.
+- Style every channel using MiniMessage, reusable custom tags, permission-based formats, and PlaceholderAPI.
+- Share held items (including shulker box contents), full inventories, ender chests, and live PlaceholderAPI stats inline—with clickable previews that expire automatically and require **no ProtocolLib or PacketEvents**.
+- Connect directly with Towny to route town, nation, and alliance channels without extra configuration.
+- Bridge chat with DiscordSRV, keeping Discord role colors, linked player placeholders, and clear reply indicators intact in-game.
+- Replace basic `/msg` and `/r` commands with customizable private messaging and automatic daily chat logs.
 
 ### Prerequisites
 
-PartyAnimals is compatible with the following plugins:
+Yapper is compatible with the following plugins:
 
-- [NuVotifier](https://github.com/NuVotifier/NuVotifier) (Required for voting features)
-- [ModelEngine](https://github.com/Ticxo/ModelEngine) / [BetterModel](https://github.com/Toxicity188/BetterModel) (Optional for custom models)
-- [PlaceholderAPI](https://placeholderapi.com/) (Optional)
+- [Towny](https://townyadvanced.github.io) (Optional for town, nation, and alliance channels)
+- [DiscordSRV](https://www.discordsrv.com) (Optional for Discord chat sync, in-game reply indicators, and linked account styling)
+- [PlaceholderAPI](https://placeholderapi.com) (Optional)
+- [PluginUpdater](https://modrinth.com/plugin/plugin-updater) (Optional for update checking and automatic updates)
 
 ### Documentation & Support
 
-For configurations, commands, and rewards, check out our [wiki](https://docs.maboroshi.org/projects/partyanimals). For bugs, questions, or updates, visit our [Discord server](https://discord.maboroshi.org) or open a [GitHub Issue](https://github.com/MaboroshiKobo/PartyAnimals/issues).
+For configurations, commands, and permissions, check out our [wiki](https://docs.maboroshi.org/projects/yapper). For bugs, questions, or updates, visit our [Discord server](https://discord.maboroshi.org) or open a [GitHub Issue](https://github.com/MaboroshiKobo/Yapper/issues).
 
 ### Statistics
 
-This plugin utilizes [bStats](https://bstats.org/plugin/bukkit/PartyAnimals/28389) to collect anonymous usage metrics.
+This plugin utilizes [bStats](https://bstats.org/plugin/bukkit/Yapper/32126) to collect anonymous usage metrics.
 
-![bStats Metrics](https://bstats.org/signatures/bukkit/PartyAnimals.svg)
+![bStats Metrics](https://bstats.org/signatures/bukkit/Yapper.svg)
 
 ### Building
 
@@ -49,20 +51,20 @@ To build the project from source, ensure you have a Java 25 environment configur
 <CardGrid stagger>
     <LinkCard
     title="GitHub Releases"
-    href="https://github.com/MaboroshiKobo/PartyAnimals/releases"
-    description="Download the latest PartyAnimals plugin from GitHub Releases."
+    href="https://github.com/MaboroshiKobo/Yapper/releases"
+    description="Download the latest Yapper plugin from GitHub Releases."
     target="_blank"
     />
     <LinkCard
     title="Modrinth"
-    href="https://modrinth.com/plugin/partyanimals"
-    description="Download the PartyAnimals plugin from Modrinth."
+    href="https://modrinth.com/plugin/yapper"
+    description="Download the Yapper plugin from Modrinth."
     target="_blank"
     />
     <LinkCard
     title="Hangar"
-    href="https://hangar.papermc.io/Maboroshi/PartyAnimals"
-    description="Download the PartyAnimals plugin from Hangar."
+    href="https://hangar.papermc.io/Maboroshi/Yapper"
+    description="Download the Yapper plugin from Hangar."
     target="_blank"
     />
 </CardGrid>

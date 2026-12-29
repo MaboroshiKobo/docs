@@ -1,0 +1,80 @@
+---
+title: Commands & Permissions
+description: Detailed list of commands and permissions for Yapper.
+---
+
+### Commands
+
+| Command | Permission | Description |
+|---------|------------|-------------|
+| `/yapper` | `yapper.command` | Displays plugin version and author information. |
+| `/yapper about` | `yapper.command` | Displays plugin version and author information. |
+| `/yapper version` | `yapper.command` | Displays plugin version and author information. |
+| `/yapper reload` | `yapper.command.reload` | Reloads the Yapper configuration without restarting the server. |
+| `/yapper channels` | `yapper.command.channel.list` | Lists all chat channels you have permission to view. |
+| `/yapper channel list` | `yapper.command.channel.list` | Lists all chat channels you have permission to view. |
+| `/yapper channel hide <channelId>` | `yapper.command.channel.hide` | Hides messages from a specific channel. |
+| `/yapper channel show <channelId>` | `yapper.command.channel.show` | Shows messages from a previously hidden channel. |
+| `/yapper channel info [channelId]` | `yapper.command.channel.info` | Displays details about a channel (defaults to your current channel, or `global` from console). |
+| `/yapper channel <channelId> [message]` | `yapper.command.channel.use` | Switches to a channel, or sends a one-off message to it if a message is provided. |
+| `/yapper whisper <recipient> <message>` | `yapper.command.whisper` | Sends a private message to an online player. |
+| `/yapper reply <message>` | `yapper.command.reply` | Replies to the last player who privately messaged you. |
+
+### Channel Permissions
+
+In addition to the command permissions above, channel access is controlled per channel ID:
+
+| Permission | Description |
+|------------|-------------|
+| `yapper.channel.<channelId>.view` | Allows viewing a channel, seeing it in `/yapper channels` and tab-completion, and toggling it with `hide` or `show`. |
+| `yapper.channel.<channelId>.send` | Allows switching to a channel and sending messages in it. |
+
+### Command Aliases
+
+To keep Yapper lightweight and avoid command conflicts with other plugins, all commands are registered under `/yapper`. If you want shorter aliases like `/msg`, `/r`, or `/gc`, configure them in Paper's `commands.yml` file in your server root using `$1-` to forward all arguments.
+
+See the [Paper commands.yml documentation](https://docs.papermc.io/paper/reference/bukkit-commands-configuration/) for more details.
+
+export const commandsYml = `
+aliases:
+  channels:
+    - yapper channels
+  whisper:
+    - yapper whisper $1-
+  msg:
+    - yapper whisper $1-
+  w:
+    - yapper whisper $1-
+  tell:
+    - yapper whisper $1-
+  reply:
+    - yapper reply $1-
+  r:
+    - yapper reply $1-
+  globalchat:
+    - yapper channel global $1-
+  gc:
+    - yapper channel global $1-
+  localchat:
+    - yapper channel local $1-
+  lc:
+    - yapper channel local $1-
+  staffchat:
+    - yapper channel staff $1-
+  sc:
+    - yapper channel staff $1-
+  townchat:
+    - yapper channel towny-town $1-
+  tc:
+    - yapper channel towny-town $1-
+  nationchat:
+    - yapper channel towny-nation $1-
+  nc:
+    - yapper channel towny-nation $1-
+  alliancechat:
+    - yapper channel towny-alliance $1-
+  ac:
+    - yapper channel towny-alliance $1-
+`;
+
+<Code code={commandsYml} lang="yml" title="commands.yml" />

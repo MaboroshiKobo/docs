@@ -1,0 +1,70 @@
+---
+title: Messages
+description: Default messages configuration file for Yapper.
+---
+
+import { Code } from '@astrojs/starlight/components';
+
+export const messagesFile = `
+# The system-wide prefix variable. You can use <prefix> inside any other response below.
+prefix: <#ad37fd>Yapper ➟</#ad37fd>
+# Core plugin command executions and administrative feedback responses.
+commands:
+  # Message broadcasted when a non-player attempts to run a player-only command.
+  player-only: <prefix> <red>Only players can execute this command.</red>
+  # Message display for the about plugin command.
+  about: <prefix> Running version <light_purple><version></light_purple> developed by <light_purple><authors></light_purple>.
+  # Message broadcasted to an administrator following a successful configuration refresh.
+  reload-success: <prefix> <green>Plugin configuration reloaded successfully.</green>
+  # Feedback sent to an operator when an internal parsing exception blocks a configuration reload.
+  reload-fail: '<prefix> <red>Failed to reload configuration:</red> <gray><error></gray>'
+# Active channel switching notifications and interaction responses.
+channels:
+  # The notification sent directly to a player showing their current focused channel.
+  current-channel: <prefix> You are currently in <light_purple><channel></light_purple> <dark_gray>(<channel_id>)</dark_gray>.
+  # The notification sent directly to a player when they alter their focus channel room target.
+  switch-channel: <prefix> Switched active channel to <light_purple><channel></light_purple>.
+  # Message sent when a specified channel cannot be found.
+  not-found: <prefix> Channel <red><channel_id></red> does not exist.
+  # Message sent when a player lacks permission to view a channel.
+  no-permission-view: <prefix> <red>You do not have permission to view <light_purple><channel></light_purple>.</red>
+  # Message sent when a player lacks permission to speak in a channel.
+  no-permission-send: <prefix> You do not have permission to speak in <light_purple><channel></light_purple>.
+  # Notification sent when a player hides a channel.
+  hide-success: <prefix> Channel <light_purple><channel></light_purple> hidden. You will no longer see messages from it.
+  # Notification sent when a player unhides a channel.
+  show-success: <prefix> Channel <light_purple><channel></light_purple> unhidden. You will now see messages from it again.
+  # Header for the channel list menu.
+  list-header: '<prefix> Available chat channels:'
+  # Format for each channel item entry in the channel list.
+  list-item: "<gray>- </gray><light_purple><channel></light_purple> <gray>(<channel_id>)</gray> <click:run_command:'/yapper channel <channel_id>'><hover:show_text:'Click to switch to <light_purple><channel></light_purple>'><yellow>[Switch]</yellow></hover></click> <click:run_command:'/yapper channel hide <channel_id>'><hover:show_text:'Click to hide <light_purple><channel></light_purple>'><red>[Hide]</red></hover></click> <click:run_command:'/yapper channel show <channel_id>'><hover:show_text:'Click to show <light_purple><channel></light_purple>'><green>[Show]</green></hover></click>"
+  # Header for the channel information command.
+  info-header: '<prefix> Channel information for <light_purple><channel></light_purple> <gray>(<channel_id>)</gray>:'
+  # Radius label in channel info.
+  info-radius: ' - Radius: <light_purple><radius></light_purple>'
+  # Status label in channel info.
+  info-status: ' - Status: <light_purple><status></light_purple>'
+  # Text representation for infinite/global radius.
+  radius-infinite: Global (Infinite)
+  # Text representation for block radius.
+  radius-blocks: <radius> blocks
+  # Status text when a channel is visible.
+  status-visible: Visible
+  # Status text when a channel is hidden.
+  status-hidden: Hidden
+# Private messaging feedback and error responses.
+private-messages:
+  # Message sent when private messaging is disabled.
+  disabled: <prefix> <red>Private messaging is currently disabled.</red>
+  # Message sent when the targeted player is not found or is offline.
+  player-not-found: <prefix> <red>Player not found or is offline.</red>
+  # Message sent when a player attempts to message themselves.
+  cannot-message-self: <prefix> <red>You cannot message yourself.</red>
+  # Message sent when a player attempts to reply without conversation history.
+  no-reply-target: <prefix> <red>You have nobody to reply to.</red>
+  # Message sent when the reply target is no longer online.
+  reply-target-offline: <prefix> <red>The player you were messaging is no longer online.</red>
+`;
+export const messagesFileName = 'messages.yml';
+
+<Code code={messagesFile} lang="yml" title={messagesFileName} />

@@ -7,64 +7,57 @@ import { Code } from '@astrojs/starlight/components';
 
 export const messagesFile = `
 # The global prefix used in messages. Use <prefix> in other messages to include it.
-prefix: <color:#F2CDCD><bold>Vessel</bold> ➟ </color>
+prefix: <color:#F2CDCD><bold>Vessel</bold> ➟</color>
 # Core gameplay messages for capturing and releasing entities.
 general:
-  # Message shown when a player lacks permission to use a vessel.
-  cannot-use-vessel: <red>You cannot use this vessel!</red>
-  # Message shown when a player lacks permission to capture this entity.
-  cannot-capture: <red>You cannot capture <entity_type>!</red>
-  # Message shown when a player lacks permission to release this entity.
-  cannot-release: <red>You cannot release <entity_type>!</red>
-  # Message shown when a player tries to capture another player's tamed pet.
-  cannot-capture-tamed: <red>You cannot capture someone else's pet!</red>
-  # Message shown when a player tries to release a tamed mob that is excluded.
-  cannot-release-tamed: <red>You cannot release this pet!</red>
+  # Message shown when a player lacks permission to use a vessel entirely.
+  cannot-use-vessel: <prefix> You cannot use this vessel!
+  # Message shown when a player lacks permission node access to capture a specific entity class.
+  cannot-capture: <prefix> You cannot capture <gray><entity_type></gray>!
+  # Message shown when a player lacks permission node access to release a specific entity class.
+  cannot-release: <prefix> You cannot release <gray><entity_type></gray>!
+  # Message shown when a player tries to capture their own tamed pet while disallowed.
+  cannot-capture-tamed: <prefix> You cannot capture your own pet!
+  # Message shown when a player tries to capture another player's tamed pet while disallowed.
+  cannot-capture-others-tamed: <prefix> You cannot capture someone else's pet!
   # Message shown when a player tries to capture a named mob while named mobs are excluded.
-  cannot-capture-named: <red>You cannot capture this named mob!</red>
-  # Message shown when a player tries to release a named mob while named mobs are excluded.
-  cannot-release-named: <red>You cannot release this named mob!</red>
-  # Message shown when a player attempts to use the vessel on a blacklisted entity or spawn reason.
-  blacklisted-entity: <red>You cannot use the vessel on <entity_type>!</red>
+  cannot-capture-named: <prefix> You cannot capture this named mob!
+  # Message shown when a player attempts to use the vessel on a blacklisted entity type or restricted spawn reason.
+  blacklisted-entity: <prefix> You cannot use the vessel on <gray><entity_type></gray>!
   # Message shown when a player cannot capture in the current protected area.
-  cannot-capture-here: <red>You cannot capture mobs here!</red>
+  cannot-capture-here: <prefix> You cannot capture mobs here!
   # Message shown when a player cannot capture in the current world.
-  cannot-capture-world: <red>You cannot capture mobs in <world>!</red>
+  cannot-capture-world: <prefix> You cannot capture mobs in <gray><world></gray>!
   # Message shown when a player cannot release in the current protected area.
-  cannot-release-here: <red>You cannot release mobs here!</red>
+  cannot-release-here: <prefix> You cannot release mobs here!
   # Message shown when a player cannot release in the current world.
-  cannot-release-world: <red>You cannot release mobs in <world>!</red>
+  cannot-release-world: <prefix> You cannot release mobs in <gray><world></gray>!
 # Command-related messages and responses.
 commands:
-  # Plugin info message shown by /vessel. Supports <version> and <authors> tags.
-  plugin-info: <green>Vessel Plugin v<version> by <authors>.</green>
-  # Invalid type message
-  invalid-type: '<red>Invalid vessel type or module disabled! Valid types: consumable,
-    reusable.</red>'
-  # Invalid amount message. Supports <min> and <max> tags.
-  invalid-amount: <red>Amount must be between <min> and <max>.</red>
-  # Message sent to command sender when giving vessels. Supports <target>, <amount>, <type> tags.
-  give-sender: <green>Gave <target> <amount> <type> vessel(s).</green>
-  # Message sent to player when receiving vessels. Supports <amount>, <type> tags.
-  give-player: <green>You received <amount> <type> vessel(s).</green>
-# Administrative messages.
-admin:
   # Message shown when reload succeeds.
-  reload-success: <green>Vessel configuration reloaded.</green>
+  reload-success: <prefix> <green>Vessel configuration reloaded.</green>
   # Message shown when reload fails.
-  reload-fail: '<red>Failed to reload configuration: <error></red>'
+  reload-fail: '<prefix> <red>Failed to reload configuration: <gray><error></gray></red>'
+  # Invalid type message
+  invalid-type: '<prefix> Invalid vessel type or module disabled! Valid types: <gray>consumable, reusable</gray>.'
+  # Invalid amount message. Supports <min> and <max> tags.
+  invalid-amount: <prefix> Amount must be between <gray><min></gray> and <gray><max></gray>.
+  # Message sent to command sender when giving vessels. Supports <target>, <amount>, <type> tags.
+  give-sender: <prefix> <green>Gave <target> <amount> <type> vessel(s).</green>
+  # Message sent to player when receiving vessels. Supports <amount>, <type> tags.
+  give-player: <prefix> <green>You received <amount> <type> vessel(s).</green>
 # Help command messages and entry format.
 help:
-  # Help header line shown by /vessel help
-  header: <prefix> <white>Vessel commands:</white>
-  # Show usage for plugin info
-  show: <prefix> <white>/vessel</white> - <gray>Shows plugin info</gray>
-  # Help: give usage
-  give: '<prefix> <white>/vessel give <player> <type> <amount> [-s]</white> - <gray>Give
-    vessels (permission: vessel.command.give)</gray>'
-  # Help: reload usage
-  reload: '<prefix> <white>/vessel reload</white> - <gray>Reloads plugin config (permission:
-    vessel.command.reload)</gray>'
+  # Header for the help command
+  header: <prefix> Help Menu
+  # Show usage for plugin about/info command
+  about: <prefix> /vessel about <gray>- Shows plugin about information</gray>
+  # Show usage for vessel help command
+  help: <prefix> /vessel help <gray>- Shows this help menu</gray>
+  # Show usage for vessel give command
+  give: <prefix> /vessel give <player> <type> <amount> [-s] <gray>- Give vessels</gray>
+  # Show usage for vessel reload command
+  reload: <prefix> /vessel reload <gray>- Reloads plugin config</gray>
 `;
 export const messagesFileName = 'messages.yml';
 

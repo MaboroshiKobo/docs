@@ -1,33 +1,37 @@
 ---
 title: Introduction
-description: Vessel is a high-performance Paper plugin designed to automate entity capture and release mechanics.
+description: Custom entity capture and item-based mob transportation
 ---
 
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/MaboroshiKobo/branding/refs/heads/main/projects/vessel/banners/vessel_2048.png" alt="Vessel Banner" />
-  <p>Easily capture and store any entity in portable items, allowing you to move and release them anywhere.</p>
+  <p>Vessel is a utility plugin that lets players capture, store, and transport entities using highly customizable pocket items. It provides administrators complete control over item behaviors, reuse rules, entity restrictions, and world filters to safely manage mob movement on a server.</p>
 </div>
 
 ### Features
 
-Vessel provides flexible capture-and-release mechanics with a wide range of configuration options:
-
-* Create as many vessel templates as you want with independent behavior, item appearance, and usage restrictions.
-* Material overrides to dynamically change the item type or texture based on the exact entity that was captured.
-* MythicMobs support to capture and release custom entities.
-* Nexo integration to use your own custom item models for your vessel items.
-* Custom effects and actions to trigger sounds, particles, or console commands on use (supports chance, permissions, and random selections).
-* MiniMessage and PlaceholderAPI support for fully stylized and dynamic display text.
+- Create infinite item templates with distinct textures, custom lore, and targeted permission groups.
+- Configure vessels as single-use consumables or infinitely reusable item containers.
+- Apply material overrides to change a vessel's item appearance based on the specific entity caught inside.
+- Restrict captures by world, entity type, spawn reasons, nametagged status, or pet ownership.
+- Trigger customized sound and particle effects instantly during capture and release actions.
 
 ### Prerequisites
 
-To use this plugin, your server must be running **Paper** on `26.1` or higher, and Java 25 or higher.
+Vessel is compatible with the following plugins:
+
+- [Nexo](https://www.nexomc.com/) (Optional for custom item models)
+- [MythicMobs](https://mythiccraft.io/) (Optional for custom entity captures)
+- [WorldGuard](https://enginehub.org/worldguard/) (Optional for region protection)
+- [Towny](https://www.townyadvanced.com/) (Optional for town protection)
+- [PlaceholderAPI](https://placeholderapi.com/) (Optional)
+- [PluginUpdater](https://modrinth.com/plugin/plugin-updater) (Optional for update checking and automatic updates)
 
 ### Documentation & Support
 
-For a complete guide on features, commands, and configuration, please visit our [wiki](https://docs.maboroshi.org). If you have questions or need to report a bug, join our [Discord server](https://discord.maboroshi.org).
+For configurations, commands, and permissions, check out our [wiki](https://docs.maboroshi.org/projects/vessel). For bugs, questions, or updates, visit our [Discord server](https://discord.maboroshi.org) or open a [GitHub Issue](https://github.com/MaboroshiKobo/Vessel/issues).
 
 ### Statistics
 
@@ -35,12 +39,20 @@ This plugin utilizes [bStats](https://bstats.org/plugin/bukkit/Vessel/31642) to 
 
 ![bStats Metrics](https://bstats.org/signatures/bukkit/Vessel.svg)
 
+### Building
+
+To build the project from source, ensure you have a Java 25 environment configured.
+
+```bash
+./gradlew build
+```
+
 ### Download
 
 <CardGrid stagger>
     <LinkCard
     title="GitHub Releases"
-    href="https://github.com/MaboroshiKobo/Vessel"
+    href="https://github.com/MaboroshiKobo/Vessel/releases"
     description="Download the latest Vessel plugin from GitHub Releases."
     target="_blank"
     />

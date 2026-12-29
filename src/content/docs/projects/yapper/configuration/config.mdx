@@ -1,0 +1,56 @@
+---
+title: Configuration
+description: Default configuration file for Yapper.
+---
+
+import { Code } from '@astrojs/starlight/components';
+
+export const configFile = `
+# Enable debug mode to see detailed logs in the console.
+debug: false
+# Chat and message logging settings.
+logging:
+  # Enable logging all chat messages, whispers, and Discord bridge messages to daily log files.
+  enabled: true
+# Private messaging module settings.
+private-messages:
+  # Enable Yapper's native private messaging system.
+  enabled: true
+  # Format seen by the sender of the private message.
+  # Available placeholders: <username>, <displayname>, <sender_username>, <sender_displayname>, <recipient_username>, <recipient_displayname>, <recipient>, <message>
+  sender-format: <dark_gray>[</dark_gray><light_purple>me</light_purple> <dark_gray>➡</dark_gray> <light_purple><recipient_displayname></light_purple><dark_gray>]</dark_gray> <message>
+  # Format seen by the recipient of the private message.
+  # Available placeholders: <username>, <displayname>, <sender_username>, <sender_displayname>, <recipient_username>, <recipient_displayname>, <sender>, <message>
+  recipient-format: <dark_gray>[</dark_gray><light_purple><sender_displayname></light_purple> <dark_gray>➡</dark_gray> <light_purple>me</light_purple><dark_gray>]</dark_gray> <message>
+# Custom tags that can be reused across any of your channel format layouts.
+# For example, defining 'prefix' here allows you to use <prefix> in your formats.
+custom-tags:
+  prefix: <papi:luckperms_prefix>
+  separator: <dark_gray>➡</dark_gray>
+# Chat macros that players with permission can type inline within their messages.
+#
+# You can specify multiple aliases for a single macro by separating them with a pipe '|'.
+# For example: 'balance|money|bal' allows players to use <balance>, <money>, or <bal>.
+#
+# For interactive macros (ITEM, INVENTORY, ENDERCHEST), you can define 'preview-lifetime'
+# to control how many minutes the clickable preview remains active before expiring.
+macros:
+  item:
+    action: ITEM
+    value: "<dark_gray><</dark_gray><item_amount:'<amount>x '><item_preview><dark_gray>></dark_gray>"
+    preview-lifetime: 5
+  inventory|inv:
+    action: INVENTORY
+    value: '<hover:show_text:"<gray>Click to view <username>''s inventory.</gray>"><dark_gray><</dark_gray><username>''s Inventory<dark_gray>></dark_gray></hover>'
+    preview-lifetime: 5
+  enderchest|ec:
+    action: ENDERCHEST
+    value: '<hover:show_text:"<gray>Click to view <username>''s enderchest.</gray>"><dark_gray><</dark_gray><username>''s Ender Chest<dark_gray>></dark_gray></hover>'
+    preview-lifetime: 5
+  money|balance|bal:
+    action: TEXT
+    value: "<hover:show_text:'<gray>Click to send money to this player.</gray>'><click:suggest_command:'/pay <username> '><dark_gray><</dark_gray><papi:vault_eco_balance_fixed><dark_gray>></dark_gray></click></hover>"
+`;
+export const configFileName = 'config.yml';
+
+<Code code={configFile} lang="yml" title={configFileName} />
