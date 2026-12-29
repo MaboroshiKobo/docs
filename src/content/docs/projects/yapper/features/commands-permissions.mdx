@@ -3,8 +3,6 @@ title: Commands & Permissions
 description: Detailed list of commands and permissions for Yapper.
 ---
 
-import { Code } from '@astrojs/starlight/components';
-
 ### Commands
 
 | Command | Permission | Description |
@@ -28,8 +26,20 @@ In addition to the command permissions above, channel access is controlled per c
 
 | Permission | Description |
 |------------|-------------|
-| `yapper.channel.<channelId>.view` | Allows viewing a channel, seeing it in `/yapper channels` and tab-completion, and toggling it with `hide` or `show`. |
+| `yapper.channel.<channelId>.view` | Allows viewing a channel, seeing it in `/yapper channels` and tab-completion, receiving Discord bridge messages for it, and toggling it with `hide` or `show`. |
 | `yapper.channel.<channelId>.send` | Allows switching to a channel and sending messages in it. |
+
+### Chat & Macro Permissions
+
+| Permission | Description |
+|------------|-------------|
+| `yapper.chat.colors` | Allows MiniMessage `<color>` tags in chat messages. |
+| `yapper.chat.decorations` | Allows MiniMessage decoration tags and `<reset>` in chat messages. |
+| `yapper.chat.gradient` | Allows MiniMessage `<gradient>` tags in chat messages. |
+| `yapper.chat.rainbow` | Allows MiniMessage `<rainbow>` tags in chat messages. |
+| `yapper.chat.pride` | Allows MiniMessage `<pride>` tags in chat messages. |
+| `yapper.chat.shadow` | Allows MiniMessage shadow color tags in chat messages. |
+| `yapper.macro.<alias>` | Allows using a specific macro alias or name inline in chat (for example, `yapper.macro.item` or `yapper.macro.inv`). |
 
 ### Command Aliases
 
@@ -37,7 +47,7 @@ To keep Yapper lightweight and avoid command conflicts with other plugins, all c
 
 See the [Paper commands.yml documentation](https://docs.papermc.io/paper/reference/bukkit-commands-configuration/) for more details.
 
-export const commandsYml = `
+```yaml title="commands.yml"
 aliases:
   channels:
     - yapper channels
@@ -77,6 +87,4 @@ aliases:
     - yapper channel towny-alliance $1-
   ac:
     - yapper channel towny-alliance $1-
-`;
-
-<Code code={commandsYml} lang="yml" title="commands.yml" />
+```

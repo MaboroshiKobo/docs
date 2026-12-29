@@ -36,3 +36,32 @@ formats:
 export const defaultChannelFileName = 'channels/global.yml';
 
 <Code code={defaultChannelFile} lang="yml" title={defaultChannelFileName} />
+
+### Examples
+
+The examples below assume you have defined matching entries under `custom-tags` in `config.yml` (such as `discord`, `local`, or `staff`).
+
+#### Proximity Channel
+
+```yaml title="channels/local.yml"
+name: Local
+radius: 100
+discord-format: <discord><username><separator><message>
+discord-reply-format: <discord><username> <gray>(replying to <white><reply_to></white>)</gray><separator><message>
+formats:
+  default:
+    permission: ''
+    format: <local><username><separator><message>
+```
+
+#### Role or Towny Channel
+
+```yaml title="channels/staff.yml"
+name: Staff
+radius: 0
+discord-format: <discord><username><separator><message>
+formats:
+  default:
+    permission: ''
+    format: <staff><username><separator><message>
+```

@@ -54,3 +54,53 @@ macros:
 export const configFileName = 'config.yml';
 
 <Code code={configFile} lang="yml" title={configFileName} />
+
+### Macro Actions
+
+Each entry under `macros` uses one of four `action` types:
+
+- `ITEM`: Renders a clickable preview of the player's held item.
+- `INVENTORY`: Renders a clickable preview of the player's inventory.
+- `ENDERCHEST`: Renders a clickable preview of the player's ender chest.
+- `TEXT`: Renders inline MiniMessage text and placeholders without creating an inventory/item preview.
+
+Optional fields on a macro entry:
+
+- `multiple-value`: Alternate MiniMessage layout used when multiple items or entries apply.
+- `preview-lifetime`: Lifetime in minutes before an interactive preview expires.
+
+Note that `MacroSetting` fields do not have separate `@Comment` annotations in ConfigLib, so only the top-level `macros` block gets comments when Yapper regenerates `config.yml`.
+
+### Examples
+
+#### Custom Tags
+
+Use `custom-tags` for hover tooltips, click actions, or channel badges so you do not have to repeat long MiniMessage strings in every channel file.
+
+```yaml
+custom-tags:
+  prefix: <papi:luckperms_prefix>
+  separator: <dark_gray>➡</dark_gray>
+  local: '<dark_aqua>Local ➟</dark_aqua> '
+  whisper: '<gray>Whisper ➟</gray> '
+  player: '<click:suggest_command:"/msg <username> "><hover:show_text:"<white><username><newline><gray>Click to message</gray>"><displayname></hover></click>'
+```
+
+#### Macros
+
+You can add `TEXT` macros for PlaceholderAPI stats or economy balances, and set `multiple-value` when an interactive macro needs a different layout.
+
+```yaml
+macros:
+  ping:
+    action: TEXT
+    value: '<hover:show_text:"<gray>Current latency</gray>"><dark_gray><</dark_gray><papi:player_ping> ms<dark_gray>></dark_gray>'
+  playtime:
+    action: TEXT
+    value: '<hover:show_text:"<gray>Total playtime</gray>"><dark_gray><</dark_gray><papi:statistic_time_played><dark_gray>></dark_gray>'
+  inv|inventory:
+    action: INVENTORY
+    value: '<hover:show_text:"<gray>View inventory</gray>"><dark_gray><</dark_gray><papi:player_name>"s Inventory<dark_gray>></dark_gray></hover>'
+    multiple-value: '<hover:show_text:"<gray>View shared inventory</gray>"><dark_gray><</dark_gray>Inventory<dark_gray>></dark_gray></hover>'
+    preview-lifetime: 5
+```
